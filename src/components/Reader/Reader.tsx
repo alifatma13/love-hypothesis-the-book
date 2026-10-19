@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
-import { Bookmark, ChevronDown, ChevronLeft, ChevronRight, List, NotebookPen, Type } from 'lucide-react'
+import { ArrowUp, Bookmark, ChevronDown, ChevronLeft, ChevronRight, List, NotebookPen, Type } from 'lucide-react'
 import { prefetchChapter, useBook, useChapter } from '../../content/load'
 import { moodFor, pad2 } from '../../content/mood'
 import { useReader, type HlColor, type Highlight } from '../../store/reader'
@@ -54,6 +54,7 @@ export function Reader({ slug }: { slug: string }) {
   const [chrome, setChrome] = useState(true)
   const [pct, setPct] = useState(() => useReader.getState().progress[slug]?.pct ?? 0)
   const [scrolling, setScrolling] = useState(false)
+  const [farDown, setFarDown] = useState(false)
   const [currentPid, setCurrentPid] = useState('p000')
   const [menu, setMenu] = useState<MenuState | null>(null)
   const [noteFor, setNoteFor] = useState<Highlight | null>(null)
@@ -133,6 +134,7 @@ export function Reader({ slug }: { slug: string }) {
       else if (dy < -12) setChrome(true)
       const p = Math.max(0, Math.min(1, (y - top + window.innerHeight * 0.15) / Math.max(1, el.offsetHeight - window.innerHeight * 0.85)))
       setPct(p)
+      setFarDown(y > window.innerHeight * 1.5)
       const rect = el.getBoundingClientRect()
       const hit = document.elementFromPoint(rect.left + rect.width / 2, barOffset() + 28)
       const pid = (hit?.closest('[data-pid]') as HTMLElement | null)?.dataset.pid
@@ -369,6 +371,25 @@ export function Reader({ slug }: { slug: string }) {
           <ChevronRight size={22} strokeWidth={1.75} />
         </button>
       </nav>
+
+      <AnimatePresence>
+        {farDown && (
+          <motion.button
+            className={s.toTop}
+            data-quiet={!chrome}
+            onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotionNow() ? 'instant' : 'smooth' })}
+            aria-label="맨 위로"
+            title="맨 위로"
+            initial={{ opacity: 0, scale: 0.6, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.6, y: 12 }}
+            whileTap={{ scale: 0.9 }}
+            transition={{ type: 'spring', stiffness: 500, damping: 28 }}
+          >
+            <ArrowUp size={20} strokeWidth={2} />
+          </motion.button>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {menu && (
