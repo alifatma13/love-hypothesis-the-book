@@ -1,4 +1,4 @@
-.reader { position: relative; min-height: 100dvh; }
+.reader { position: relative; min-height: 100dvh; overflow-x: clip; } /* the light pool behind the column must never widen the page */
 
 /* 3px reading line, always visible. Teal, turning blush at the end. */
 .progress {
@@ -71,9 +71,9 @@
   margin: 0 auto;
   padding: 18px 24px calc(120px + var(--safe-bottom));
 }
-/* Wide screens: larger type written straight onto the background. A feathered pool of light
+/* Tablets and up (iPad portrait is 768-834px): larger type written straight onto the background. A feathered pool of light
    (no edges, no card) sits behind the column so long reading stays easy on the eyes. */
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   .article {
     font-size: calc(var(--reader-size) + 2px);
     max-width: calc(var(--reader-measure) + 80px);
