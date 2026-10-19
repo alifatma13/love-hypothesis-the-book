@@ -6,10 +6,12 @@ import { useReducedMotion } from '../motion/useReducedMotion'
 import { Toasts } from './Toasts/Toasts'
 import { SettingsSheet } from './Settings/SettingsSheet'
 import { Loading } from './Loading'
+import { ChapterMenu } from './ChapterMenu/ChapterMenu'
+import { Ambient } from './Ambient/Ambient'
 
 const SIZES = [16, 17.5, 18.5, 20, 22]
 const LEADING = [1.7, 1.85, 2]
-const MEASURE = ['30em', '34em', '40em']
+const MEASURE = ['32em', '38em', '46em']
 
 function useApplySettings() {
   const s = useReader((st) => st.settings)
@@ -50,6 +52,7 @@ export function Root() {
   return (
     <MotionConfig reducedMotion={reduced ? 'always' : 'never'}>
       <InkFilter />
+      <Ambient />
       <AnimatePresence mode="wait" initial={false} onExitComplete={() => window.scrollTo(0, 0)}>
         <motion.div
           key={routeKey(location.pathname)}
@@ -70,6 +73,7 @@ export function Root() {
           <Suspense fallback={<Loading />}>{outlet}</Suspense>
         </motion.div>
       </AnimatePresence>
+      <Suspense fallback={null}><ChapterMenu /></Suspense>
       <SettingsSheet />
       <Toasts />
     </MotionConfig>

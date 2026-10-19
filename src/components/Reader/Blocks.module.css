@@ -3,7 +3,7 @@
 .prose {
   margin: 0 0 0.95em;
   font-family: var(--font-body);
-  font-size: var(--reader-size);
+  font-size: 1em;
   line-height: var(--reader-leading);
   color: var(--ink);
   word-break: keep-all;
@@ -83,7 +83,7 @@
   border-left: 2px solid color-mix(in oklab, var(--teal) 45%, transparent);
   font-family: var(--font-en);
   font-style: italic;
-  font-size: calc(var(--reader-size) * 0.84);
+  font-size: 0.84em;
   line-height: 1.6;
   color: var(--ink-soft);
   overflow: hidden;
@@ -132,7 +132,7 @@
   margin: 1.4em -6px 1.6em;
   padding: 14px 12px;
   border-radius: 22px;
-  background: color-mix(in oklab, var(--teal) 9%, var(--paper));
+  background: var(--chat-bg);
   font-family: var(--font-sans);
 }
 .msg { display: flex; align-items: flex-start; gap: 8px; }

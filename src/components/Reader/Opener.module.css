@@ -13,14 +13,12 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: var(--paper);
 }
 .grid::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(80% 60% at 75% 25%, var(--wash), transparent 70%),
-    linear-gradient(to bottom, transparent 70%, var(--paper));
+  background: radial-gradient(80% 60% at 75% 25%, var(--wash), transparent 70%);
 }
 .left { position: relative; display: flex; flex-direction: column; align-items: flex-start; max-width: 560px; width: 100%; margin: 0 auto; }
 
@@ -139,7 +137,7 @@
 .floats { position: absolute; inset: 0; pointer-events: none; color: var(--rose); z-index: 1; }
 .floats span { position: absolute; opacity: 0; }
 
-.plain { min-height: auto; padding-bottom: 10px; display: block; max-width: var(--reader-measure); margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.plain { min-height: auto; padding-bottom: 56px; display: block; max-width: var(--reader-measure); margin: 0 auto; padding-left: 16px; padding-right: 16px; }
 .plain .wordTitle { font-size: 36px; color: var(--ink); }
 
 @media (min-width: 960px) {

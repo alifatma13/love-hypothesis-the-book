@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
-import { Bookmark, ChevronLeft, ChevronRight, List, NotebookPen, Type } from 'lucide-react'
+import { Bookmark, ChevronDown, ChevronLeft, ChevronRight, List, NotebookPen, Type } from 'lucide-react'
 import { prefetchChapter, useBook, useChapter } from '../../content/load'
 import { moodFor, pad2 } from '../../content/mood'
 import { useReader, type HlColor, type Highlight } from '../../store/reader'
@@ -84,6 +84,7 @@ export function Reader({ slug }: { slug: string }) {
   }, [next])
 
   /* ---------- Landing: resume or jump to a paragraph ---------- */
+  const landed = useRef(false)
   useLayoutEffect(() => {
     if (!entry.target) return
     const go = () => {
@@ -97,7 +98,8 @@ export function Reader({ slug }: { slug: string }) {
     }
     go()
     document.fonts?.ready.then(go) // late font loads shift the text; land again
-    if (!entry.isJump) toast('지난번 읽던 곳이에요')
+    if (!entry.isJump && !landed.current) toast('지난번 읽던 곳이에요')
+    landed.current = true
   }, [entry, toast])
 
   /* ---------- Scroll: progress, current paragraph, bars ---------- */
@@ -281,7 +283,7 @@ export function Reader({ slug }: { slug: string }) {
       if ((e.target as HTMLElement).closest('input, textarea, [role="dialog"]')) return
       if (e.key === 'ArrowRight' && next) navigate(`/ch/${next.slug}`)
       else if (e.key === 'ArrowLeft' && prev) navigate(`/ch/${prev.slug}`)
-      else if (e.key === 't' || e.key === 'T') navigate('/toc')
+      else if (e.key === 't' || e.key === 'T') useUi.getState().openSheet(useUi.getState().sheet === 'chapters' ? null : 'chapters')
       else if (e.key === 'b' || e.key === 'B') document.getElementById('bm-btn')?.click()
       else if (e.key === 'Escape') setMenu(null)
     }
@@ -298,13 +300,14 @@ export function Reader({ slug }: { slug: string }) {
       </div>
 
       <header className={s.bar} data-hidden={!chrome}>
-        <button className="icon-btn" onClick={() => navigate('/toc')} aria-label="실험 목록">
+        <button className="icon-btn" onClick={() => openSheet('chapters')} aria-label="챕터 메뉴 열기">
           <List size={22} strokeWidth={1.75} />
         </button>
-        <p className={s.barTitle}>
+        <button className={s.barTitle} onClick={() => openSheet('chapters')} aria-label={`${meta.title}, 챕터 메뉴 열기`}>
           {meta.kind === 'chapter' && <span className={s.barNum}>No.{pad2(meta.order)}</span>}
           {meta.title}
-        </p>
+          <ChevronDown size={16} strokeWidth={2} className={s.barChevron} />
+        </button>
         <div className={s.barRight}>
           <button id="bm-btn" className="icon-btn" aria-pressed={bookmarked} onClick={onBookmark} aria-label={bookmarked ? '북마크 지우기' : '북마크'} style={{ position: 'relative' }}>
             <motion.span key={bmBurst} initial={bmBurst ? { scale: 0.6 } : false} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 700, damping: 12 }} style={{ display: 'grid' }}>

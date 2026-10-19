@@ -3,15 +3,16 @@ import { AnimatePresence, motion, useDragControls } from 'motion/react'
 import { X } from 'lucide-react'
 import s from './Sheet.module.css'
 
-type Props = { open: boolean; onClose: () => void; title: string; label?: string; children: ReactNode }
+type Props = { open: boolean; onClose: () => void; title: string; label?: string; side?: 'left' | 'right'; children: ReactNode }
 
 const isWide = () => window.matchMedia('(min-width: 900px)').matches
 
 /** Bottom sheet on phones (drag down to close), side drawer on wide screens. */
-export function Sheet({ open, onClose, title, label, children }: Props) {
+export function Sheet({ open, onClose, title, label, side = 'right', children }: Props) {
   const drag = useDragControls()
   const panel = useRef<HTMLDivElement>(null)
   const wide = typeof window !== 'undefined' && isWide()
+  const off = side === 'left' ? '-100%' : '100%'
 
   useEffect(() => {
     if (!open) return
@@ -42,10 +43,10 @@ export function Sheet({ open, onClose, title, label, children }: Props) {
             aria-modal="true"
             aria-label={title}
             tabIndex={-1}
-            className={`${s.panel} ${wide ? s.side : s.bottom}`}
-            initial={wide ? { x: '100%' } : { y: '100%' }}
+            className={`${s.panel} ${wide ? (side === 'left' ? s.left : s.side) : s.bottom}`}
+            initial={wide ? { x: off } : { y: '100%' }}
             animate={wide ? { x: 0 } : { y: 0 }}
-            exit={wide ? { x: '100%' } : { y: '100%' }}
+            exit={wide ? { x: off } : { y: '100%' }}
             transition={{ type: 'spring', stiffness: 420, damping: 40 }}
             drag={wide ? false : 'y'}
             dragListener={false}

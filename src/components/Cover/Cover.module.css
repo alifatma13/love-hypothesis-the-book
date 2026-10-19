@@ -1,10 +1,13 @@
 .cover {
-  --c-bg: #005277;
+  --c-bg: #0a8db3;
   --c-ink: #f6f1e8;
   position: relative;
   min-height: 100dvh;
   overflow: hidden;
-  background: radial-gradient(120% 80% at 70% 10%, #0a6a8f 0%, var(--c-bg) 55%, #023c58 100%);
+  background:
+    radial-gradient(70% 45% at 85% 0%, rgba(255, 156, 198, 0.45), transparent 70%),
+    radial-gradient(60% 50% at 0% 100%, rgba(255, 201, 138, 0.3), transparent 70%),
+    radial-gradient(120% 80% at 50% 20%, #1cbfdf 0%, var(--c-bg) 55%, #05668c 100%);
   color: var(--c-ink);
   display: grid;
   grid-template-columns: 1fr;
@@ -12,21 +15,10 @@
   padding: calc(28px + var(--safe-top)) 16px calc(36px + var(--safe-bottom));
   isolation: isolate;
 }
-:root[data-theme="night"] .cover { --c-bg: #08303f; }
-@media (prefers-color-scheme: dark) { :root[data-theme="auto"] .cover { --c-bg: #08303f; } }
+:root[data-theme="night"] .cover { --c-bg: #0a4f6a; }
+@media (prefers-color-scheme: dark) { :root[data-theme="auto"] .cover { --c-bg: #0a4f6a; } }
 
-.grid {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
-  mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 85%);
-}
+.grid { display: none; }
 
 .drift { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .drift svg {
@@ -76,11 +68,11 @@
 .script {
   font-family: var(--font-script);
   font-size: clamp(54px, 15vw, 84px);
-  color: #f4b3cf;
+  color: #ffc2dc;
   margin-bottom: -0.32em;
   position: relative;
   z-index: 1;
-  text-shadow: 0 4px 22px rgba(244, 179, 207, 0.35);
+  text-shadow: 0 3px 0 rgba(204, 52, 131, 0.35), 0 6px 26px rgba(255, 156, 198, 0.5);
 }
 .serif {
   font-family: var(--font-display);

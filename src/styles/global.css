@@ -12,7 +12,7 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--paper);
+  background: transparent;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -23,6 +23,22 @@ body {
   -webkit-tap-highlight-color: transparent;
   transition: background-color 0.4s ease, color 0.4s ease;
 }
+
+/* Site-wide backdrop: soft lagoon glow top-left, blush glow bottom-right, fixed while scrolling.
+   A fixed layer (not background-attachment) so it also works on iOS. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 50% at 0% 0%, var(--glow-a), transparent 70%),
+    radial-gradient(70% 55% at 100% 100%, var(--glow-b), transparent 70%),
+    var(--paper);
+  transition: background-color 0.4s ease;
+}
+#root { position: relative; isolation: isolate; }
 
 ::selection { background: color-mix(in oklab, var(--blush) 55%, transparent); color: inherit; }
 
@@ -37,17 +53,9 @@ img { display: block; max-width: 100%; }
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* Graph paper: openers, cover, contents. Never behind body text. */
-.graph {
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
-    linear-gradient(color-mix(in oklab, var(--grid) 60%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklab, var(--grid) 60%, transparent) 1px, transparent 1px);
-  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
-  background-position: -1px -1px;
-}
+/* Surfaces that used to carry graph paper. The grid is gone: the site-wide glow and
+   chemistry layer (Ambient) show through instead. */
+.graph { background: none; }
 
 /* Lab label: small spaced caps. */
 .caps {
@@ -92,11 +100,11 @@ img { display: block; max-width: 100%; }
   opacity: 0.82;
   z-index: 2;
   pointer-events: none;
-  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 6px, transparent 6px 12px), var(--tape, #8fcfd9);
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 6px, transparent 6px 12px), var(--tape, #7fdcef);
   mask: conic-gradient(from 135deg at 4px 50%, #0000 90deg, #000 0) 0 0 / 51% 8px repeat-y,
     conic-gradient(from -45deg at calc(100% - 4px) 50%, #0000 90deg, #000 0) 100% 0 / 51% 8px repeat-y;
 }
-.tape.pink { --tape: #f3b6cf; background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 1.6px, transparent 2px) 0 0 / 9px 9px, var(--tape); }
+.tape.pink { --tape: #ffaccf; background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 1.6px, transparent 2px) 0 0 / 9px 9px, var(--tape); }
 .tape.grid {
   --tape: #f5efe1;
   background:
@@ -142,7 +150,7 @@ img { display: block; max-width: 100%; }
   transition: transform 0.2s var(--ease-out), background-color 0.2s, box-shadow 0.2s;
 }
 .btn:active { transform: scale(0.97); }
-.btn.primary { background: var(--blush); color: #3a1428; box-shadow: 0 8px 22px -10px rgba(199, 95, 157, 0.7); }
+.btn.primary { background: linear-gradient(135deg, #ffb3d3, #ff8ec0); color: #3a1428; box-shadow: 0 10px 24px -10px rgba(230, 70, 150, 0.65); }
 .btn.ghost { border: 1.5px solid currentColor; }
 .btn.quiet { background: var(--paper-3); }
 

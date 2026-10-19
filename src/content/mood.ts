@@ -1,13 +1,13 @@
 // Chapter mood arc (design plan §4.2): the accent and opener wash follow the story's temperature.
 type Mood = { accent: string; wash: string; tape: 'teal' | 'pink' | 'grid' }
 
-const COOL = { accent: '#2088A3', wash: 'rgba(239,164,195,.14)', tape: 'teal' } as const
-const AQUA = { accent: '#3E93AD', wash: 'rgba(79,159,182,.14)', tape: 'grid' } as const
-const FEEL = { accent: '#B9659A', wash: 'rgba(239,164,195,.24)', tape: 'pink' } as const
-const WARM = { accent: '#C9783B', wash: 'rgba(246,197,142,.26)', tape: 'pink' } as const
-const COLD = { accent: '#5B7280', wash: 'rgba(91,114,128,.12)', tape: 'grid' } as const
-const REPAIR = { accent: '#2C8BA5', wash: 'rgba(239,164,195,.16)', tape: 'teal' } as const
-const END = { accent: '#C75F9D', wash: 'rgba(246,197,142,.3)', tape: 'pink' } as const
+const COOL = { accent: '#0A8FB0', wash: 'rgba(255,156,198,.26)', tape: 'teal' } as const
+const AQUA = { accent: '#0B95A3', wash: 'rgba(34,184,214,.24)', tape: 'grid' } as const
+const FEEL = { accent: '#D2478F', wash: 'rgba(255,156,198,.34)', tape: 'pink' } as const
+const WARM = { accent: '#E0702A', wash: 'rgba(255,190,110,.36)', tape: 'pink' } as const
+const COLD = { accent: '#4D6F8F', wash: 'rgba(110,150,190,.2)', tape: 'grid' } as const
+const REPAIR = { accent: '#0C93B5', wash: 'rgba(255,156,198,.24)', tape: 'teal' } as const
+const END = { accent: '#E0479A', wash: 'rgba(255,190,110,.38)', tape: 'pink' } as const
 const QUIET = { accent: '#5A6B78', wash: 'transparent', tape: 'grid' } as const
 
 export function moodFor(order: number): Mood {

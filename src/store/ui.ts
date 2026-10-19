@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-export type Sheet = null | 'settings' | 'contents'
+export type Sheet = null | 'settings' | 'chapters'
 type Toast = { id: number; text: string; tone?: 'love' | 'plain' }
 
 type Ui = {

@@ -30,6 +30,15 @@
   width: min(420px, 92vw);
   border-radius: 22px 0 0 22px;
 }
+.left {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(400px, 92vw);
+  border-radius: 0 22px 22px 0;
+  box-shadow: 12px 0 40px -12px rgba(0, 0, 0, 0.35);
+}
+.left .head { padding-top: 22px; }
 .grip {
   display: grid;
   place-items: center;
