@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from 'motion/react'
 import { ArrowRight, Atom, BookOpen, FlaskConical, Heart, Microscope, NotebookPen, Shuffle, TestTubeDiagonal } from 'lucide-react'
@@ -9,12 +9,21 @@ import { Polaroid } from '../Polaroid'
 import type { Img } from '../../content/types'
 import s from './Cover.module.css'
 
-type Snap = { key: string; caption: string; tilt: number; depth: number; className: string; tape: 'teal' | 'pink' | 'grid' }
+type Snap = { key: string; caption: string; tape: 'teal' | 'pink' | 'grid' }
 const SNAPS: Snap[] = [
-  { key: 'cover-kiss', caption: '그날 밤, 복도에서.', tilt: -7, depth: 0.5, className: s.snapA, tape: 'grid' },
-  { key: 'cover-coffee', caption: '매주 수요일.', tilt: 8, depth: 0.7, className: s.snapB, tape: 'pink' },
-  { key: 'cover-hero', caption: '가짜 연애 실험 중', tilt: -3, depth: 1, className: s.snapHero, tape: 'teal' },
+  { key: 'cover-kiss', caption: '그날 밤, 복도에서.', tape: 'grid' },
+  { key: 'cover-coffee', caption: '매주 수요일.', tape: 'pink' },
+  { key: 'cover-hero', caption: '가짜 연애 실험 중', tape: 'teal' },
 ]
+
+// Three places on the table. The last one is the centre spot; tapping a photo moves it there.
+type Slot = { left: string; top: string; width: string; tilt: number; depth: number; z: number }
+const SLOTS: Slot[] = [
+  { left: '0%', top: '4%', width: '46%', tilt: -7, depth: 0.5, z: 1 },
+  { left: '56%', top: '0%', width: '44%', tilt: 8, depth: 0.7, z: 1 },
+  { left: '21%', top: '22%', width: '58%', tilt: -3, depth: 1, z: 3 },
+]
+const CENTER = SLOTS.length - 1
 
 const DRIFT = [
   { Icon: FlaskConical, x: '8%', y: '14%', d: 0 },
@@ -26,25 +35,43 @@ const DRIFT = [
   { Icon: Atom, x: '46%', y: '92%', d: -9 },
 ]
 
-function Snapshot({ snap, img, px, py, i, reduced }: {
-  snap: Snap; img: Img; px: MotionValue<number>; py: MotionValue<number>; i: number; reduced: boolean
+function Snapshot({ snap, slot, img, px, py, i, reduced, entering, onPick }: {
+  snap: Snap; slot: Slot; img: Img; px: MotionValue<number>; py: MotionValue<number>; i: number
+  reduced: boolean; entering: boolean; onPick: () => void
 }) {
-  const x = useTransform(px, (v) => v * 18 * snap.depth)
-  const y = useTransform(py, (v) => v * 14 * snap.depth)
+  const x = useTransform(px, (v) => v * 18 * slot.depth)
+  const y = useTransform(py, (v) => v * 14 * slot.depth)
+  const dragged = useRef(false)
+  const spring = { type: 'spring', stiffness: 170, damping: 20 } as const
   return (
-    <motion.div className={`${s.snap} ${snap.className}`} style={{ x, y }}>
+    <motion.div
+      className={s.snap}
+      style={{ x, y }}
+      initial={false}
+      animate={{ left: slot.left, top: slot.top, width: slot.width, zIndex: slot.z }}
+      transition={reduced ? { duration: 0 } : { ...spring, zIndex: { duration: 0 } }}
+    >
       <motion.div
         drag
         dragSnapToOrigin
         dragElastic={0.6}
+        onDragStart={() => (dragged.current = true)}
+        onClick={() => {
+          if (dragged.current) return void (dragged.current = false)
+          onPick()
+        }}
+        role="button"
+        aria-label={slot.z === 3 ? `${snap.caption} (가운데 사진)` : `${snap.caption} 사진을 가운데로`}
+        tabIndex={0}
+        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onPick()}
         whileDrag={{ scale: 1.06, rotate: 0, zIndex: 10, cursor: 'grabbing' }}
-        whileHover={reduced ? undefined : { scale: 1.03, rotate: snap.tilt * 0.4 }}
-        initial={reduced ? false : { opacity: 0, y: -40, rotate: snap.tilt + 14, scale: 0.9 }}
-        animate={{ opacity: 1, y: 0, rotate: snap.tilt, scale: 1 }}
-        transition={{ type: 'spring', stiffness: 160, damping: 16, delay: reduced ? 0 : 0.25 + i * 0.16 }}
-        style={{ cursor: 'grab', touchAction: 'none' }}
+        whileHover={reduced ? undefined : { scale: 1.03, rotate: slot.tilt * 0.4 }}
+        initial={reduced ? false : { opacity: 0, y: -40, rotate: slot.tilt + 14, scale: 0.9 }}
+        animate={{ opacity: 1, y: 0, rotate: slot.tilt, scale: 1 }}
+        transition={{ ...spring, delay: reduced || !entering ? 0 : 0.25 + i * 0.16 }}
+        style={{ cursor: 'pointer', touchAction: 'none' }}
       >
-        <Polaroid img={img} caption={snap.caption} tape={snap.tape} eager alt={i === 2 ? 'Olive와 Adam 팬아트' : ''} />
+        <Polaroid img={img} caption={snap.caption} tape={snap.tape} eager alt={snap.key === 'cover-hero' ? 'Olive와 Adam 팬아트' : ''} />
       </motion.div>
     </motion.div>
   )
@@ -58,13 +85,32 @@ export function Cover() {
   const progress = useReader((r) => r.progress)
   const notesCount = useReader((r) => r.highlights.length + r.bookmarks.length)
 
+  // slotOf[photo] = which place on the table it's in. Tapping swaps it with the centre photo.
+  const [slotOf, setSlotOf] = useState(() => SNAPS.map((_, i) => i))
+  const [entering, setEntering] = useState(true)
+  useEffect(() => {
+    const t = setTimeout(() => setEntering(false), 1200)
+    return () => clearTimeout(t)
+  }, [])
+  const pick = (photo: number) =>
+    setSlotOf((cur) => {
+      if (cur[photo] === CENTER) return cur
+      const front = cur.indexOf(CENTER)
+      const next = [...cur]
+      next[front] = cur[photo]
+      next[photo] = CENTER
+      return next
+    })
+
   const px = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 })
   const py = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 })
 
-  const chapters = book.sections.filter((x) => x.hypothesis)
-  const dayIndex = useMemo(() => Math.floor(Date.now() / 86_400_000) % chapters.length, [chapters.length])
-  const [hypIndex, setHypIndex] = useState(dayIndex)
-  const hyp = chapters[hypIndex]
+  // Spoiler-safe: the card only offers hypotheses up to the chapter you've reached.
+  // Before you start, that's the first one, and the button opens the prologue.
+  const reached = Math.max(1, ...book.sections.filter((x) => progress[x.slug]).map((x) => x.order + (progress[x.slug].done ? 1 : 0)))
+  const chapters = book.sections.filter((x) => x.hypothesis && x.order <= reached)
+  const [hypIndex, setHypIndex] = useState<number | null>(null) // null = the chapter you're on
+  const hyp = hypIndex === null ? chapters[chapters.length - 1] : chapters[hypIndex]
 
   const lastMeta = last ? book.sections.find((x) => x.slug === last.slug) : undefined
   const lastPct = last ? Math.round((progress[last.slug]?.pct ?? 0) * 100) : 0
@@ -90,7 +136,8 @@ export function Cover() {
 
       <section className={s.collage} aria-label="사진">
         {SNAPS.map((snap, i) => (
-          <Snapshot key={snap.key} snap={snap} img={book.covers[snap.key]} px={px} py={py} i={i} reduced={reduced} />
+          <Snapshot key={snap.key} snap={snap} slot={SLOTS[slotOf[i]]} img={book.covers[snap.key]} px={px} py={py} i={i}
+            reduced={reduced} entering={entering} onPick={() => pick(i)} />
         ))}
       </section>
 
@@ -139,14 +186,21 @@ export function Cover() {
           <motion.aside className={s.today} initial={reduced ? false : { opacity: 0, y: 20, rotate: 0 }}
             animate={{ opacity: 1, y: 0, rotate: -1.2 }} transition={{ delay: 0.9, type: 'spring', stiffness: 140, damping: 18 }}>
             <span className={`tape pink ${s.todayTape}`} aria-hidden="true" />
-            <p className={`caps ${s.todayLabel}`}>오늘의 가설 · No.{hyp.slug}</p>
+            <p className={`caps ${s.todayLabel}`}>
+              {!started ? '첫 번째 가설' : hypIndex === null ? '지금 실험 중인 가설' : '다시 보는 가설'} · No.{hyp.slug}
+            </p>
             <p className={s.todayText}>{hyp.hypothesis}</p>
             <div className={s.todayActions}>
-              <button className={s.todayBtn} onClick={() => setHypIndex((hypIndex + 1 + Math.floor(Math.random() * (chapters.length - 1))) % chapters.length)}>
-                <Shuffle size={15} /> 다른 가설
-              </button>
-              <Link className={s.todayBtn} to={`/ch/${hyp.slug}`}>
-                {hyp.title} 읽기 <ArrowRight size={15} />
+              {chapters.length > 1 ? (
+                <button className={s.todayBtn} onClick={() => {
+                  const cur = hypIndex ?? chapters.length - 1
+                  setHypIndex((cur + 1 + Math.floor(Math.random() * (chapters.length - 1))) % chapters.length)
+                }}>
+                  <Shuffle size={15} /> 다른 가설
+                </button>
+              ) : <span />}
+              <Link className={s.todayBtn} to={started ? `/ch/${hyp.slug}` : '/ch/00'}>
+                {started ? `${hyp.title} 읽기` : '프롤로그부터 읽기'} <ArrowRight size={15} />
               </Link>
             </div>
           </motion.aside>

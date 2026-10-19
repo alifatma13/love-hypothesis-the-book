@@ -2,16 +2,13 @@ import { useRef } from 'react'
 import { ArrowDown, Heart } from 'lucide-react'
 import { gsap, SplitText, useGSAP } from '../../motion/gsap'
 import { moodFor } from '../../content/mood'
+import { storyDate } from '../../content/storyDates'
 import type { SectionMeta } from '../../content/types'
 import { Polaroid } from '../Polaroid'
 import s from './Opener.module.css'
 
 type Props = { meta: SectionMeta; play: boolean; onDone: () => void }
 
-const today = () => {
-  const d = new Date()
-  return `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`
-}
 
 const VARIANT = {
   prologue: { kicker: 'Preliminary Observations', stamp: '관찰 개시', stampEn: 'OBSERVATION' },
@@ -120,7 +117,7 @@ export function Opener({ meta, play, onDone }: Props) {
             <p className={s.hypEn} lang="en">{meta.hypothesisEn}</p>
             <span className={`stamp ${s.stamp}`} data-stamp aria-hidden="true">
               {v.stamp}
-              <small>{today()}</small>
+              <small>{storyDate(meta.slug)}</small>
             </span>
           </div>
         ) : (
@@ -129,7 +126,7 @@ export function Opener({ meta, play, onDone }: Props) {
             <p className={s.stickySub}>{meta.kind === 'prologue' ? '— 피험자: Olive Smith, 대학원 면접 날' : '— 최종 보고서, Olive Smith'}</p>
             <span className={`stamp ${s.stamp}`} data-stamp aria-hidden="true">
               {v.stamp}
-              <small>{today()}</small>
+              <small>{storyDate(meta.slug)}</small>
             </span>
           </div>
         )}

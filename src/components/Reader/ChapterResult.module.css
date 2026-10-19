@@ -39,9 +39,10 @@
 .choiceEn { font-family: var(--font-caps); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; }
 
 .bigStamp {
-  position: absolute;
-  top: 12px;
-  right: 10px;
+  /* In the flow under the buttons, so it never covers the hypothesis text. */
+  position: relative;
+  display: inline-flex;
+  margin-top: 18px;
   font-size: 26px;
   padding: 4px 12px 3px;
   pointer-events: none;

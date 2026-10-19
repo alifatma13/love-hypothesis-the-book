@@ -43,9 +43,6 @@
 .snap { position: absolute; width: 50%; }
 .snap :global(.polaroid) { padding: 8px 8px 0; }
 .snap :global(.polaroid figcaption) { font-size: 20px; padding: 9px 4px 11px; }
-.snapA { left: 0; top: 4%; width: 46%; }
-.snapB { right: 0; top: 0; width: 44%; }
-.snapHero { left: 22%; top: 24%; width: 58%; z-index: 2; }
 
 /* Title */
 .titleBlock { position: relative; text-align: center; max-width: 520px; margin: 0 auto; }

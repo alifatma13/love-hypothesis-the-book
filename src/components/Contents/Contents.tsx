@@ -3,6 +3,7 @@ import { motion } from 'motion/react'
 import { ChevronLeft, Clock, FlaskConical, NotebookPen, Settings2 } from 'lucide-react'
 import { useBook } from '../../content/load'
 import { moodFor } from '../../content/mood'
+import { storyDate } from '../../content/storyDates'
 import { useReader } from '../../store/reader'
 import { useUi } from '../../store/ui'
 import { useReducedMotion } from '../../motion/useReducedMotion'
@@ -94,7 +95,7 @@ export function Contents() {
                     </span>
                     {x.hypothesis && <span className={s.hyp}>{x.hypothesis}</span>}
                     <span className={s.meta}>
-                      <span><Clock size={13} strokeWidth={2} /> 약 {x.minutes}분</span>
+                      <span><Clock size={13} strokeWidth={2} /> 약 {x.minutes}분{storyDate(x.slug) && <> · {storyDate(x.slug)}</>}</span>
                       <span className={s.ticks} aria-label={`${Math.round(pct * 100)}% 읽음`}>
                         {[0, 1, 2, 3, 4].map((t) => <span key={t} data-on={pct >= (t + 1) / 5 - 0.001} />)}
                       </span>
