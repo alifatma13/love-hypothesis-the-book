@@ -45,7 +45,7 @@ IMAGES = {
     "09": (PIN("olive-the-love-hypothesis/445cb2a0ab9e.jpg"), "Pinterest"),
     "10": (PIN("the-love-hypothesis-aesthetic/0eb33cdb7e57.jpg"), "Pinterest"),
     "11": (PIN("olive-smith-aesthetic/2ed2b45c12a5.jpg"), "Pinterest"),
-    "12": (PIN("olive-the-love-hypothesis/cc112a9357dd.jpg"), "Pinterest"),
+    "12": (PIN("the-love-hypothesis-aesthetic/8796db900cce.jpg"), "Pinterest"),
     "13": (PIN("the-love-hypothesis-fanart/c36cf6fed20a.jpg"), "Pinterest"),
     "14": (PIN("the-love-hypothesis-fanart/4496d33d36b5.jpg"), "Pinterest"),
     "15": (STILL("adam_dinner.jpg"), "Prime Video"),
@@ -58,6 +58,11 @@ IMAGES = {
     "21": (PIN("the-love-hypothesis-aesthetic/a802f4bc021d.jpg"), "Pinterest"),
     "22": (PIN("the-love-hypothesis-fanart/c7a3eaa61b6a.jpg"), "Pinterest"),
     "23": (PIN("the-love-hypothesis-fanart/e94df5303481.jpg"), "Pinterest"),
+}
+
+# Optional crops (left, top, right, bottom as fractions), e.g. to cut a shop logo off the edge.
+CROPS = {
+    "12": (0, 0.065, 1, 1),  # "Signature Espresso" strip and logo corner along the top
 }
 
 # Handwritten polaroid captions (Nanum Pen Script on screen).
@@ -109,6 +114,9 @@ def export_image(key, max_w=900):
     if not path.exists():
         fail(f"image for {key} not found: {path}")
     im = Image.open(path).convert("RGB")
+    if key in CROPS:
+        l, tp, r, b = CROPS[key]
+        im = im.crop((round(l * im.width), round(tp * im.height), round(r * im.width), round(b * im.height)))
     if im.width > max_w:
         im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
     name = f"{key}.webp"
