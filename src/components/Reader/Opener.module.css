@@ -5,7 +5,7 @@
   grid-template-columns: 1fr;
   align-content: center;
   gap: 26px;
-  padding: calc(var(--bar-h) + var(--safe-top) + 24px) 16px 84px;
+  padding: calc(var(--bar-h) + var(--safe-top) + 24px) 24px 84px;
   overflow: hidden;
   isolation: isolate;
 }
@@ -137,7 +137,7 @@
 .floats { position: absolute; inset: 0; pointer-events: none; color: var(--rose); z-index: 1; }
 .floats span { position: absolute; opacity: 0; }
 
-.plain { min-height: auto; padding-bottom: 56px; display: block; max-width: var(--reader-measure); margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.plain { min-height: auto; padding-bottom: 56px; display: block; max-width: var(--reader-measure); margin: 0 auto; padding-left: 24px; padding-right: 24px; }
 .plain .wordTitle { font-size: 36px; color: var(--ink); }
 
 @media (min-width: 960px) {

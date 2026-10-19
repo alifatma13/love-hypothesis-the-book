@@ -12,7 +12,7 @@
   display: grid;
   grid-template-columns: 1fr;
   align-content: start;
-  padding: calc(28px + var(--safe-top)) 16px calc(36px + var(--safe-bottom));
+  padding: calc(28px + var(--safe-top)) 22px calc(36px + var(--safe-bottom));
   isolation: isolate;
 }
 :root[data-theme="night"] .cover { --c-bg: #0a4f6a; }

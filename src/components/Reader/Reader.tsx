@@ -52,7 +52,7 @@ export function Reader({ slug }: { slug: string }) {
   const article = useRef<HTMLElement>(null)
   const result = useRef<HTMLDivElement>(null)
   const [chrome, setChrome] = useState(true)
-  const [pct, setPct] = useState(() => useReader.getState().progress[slug]?.pct ?? 0)
+  const [pct, setPct] = useState(0)
   const [scrolling, setScrolling] = useState(false)
   const [farDown, setFarDown] = useState(false)
   const [currentPid, setCurrentPid] = useState('p000')
@@ -147,6 +147,11 @@ export function Reader({ slug }: { slug: string }) {
       if (menuRef.current?.mode === 'edit') setMenu(null)
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
+    // Measure once after landing (resume or top) so the flask shows where you really are.
+    const first = setTimeout(() => {
+      update()
+      setChrome(true)
+    }, 120)
     const onHide = () => document.visibilityState === 'hidden' && save()
     window.addEventListener('scroll', onScroll, { passive: true })
     document.addEventListener('visibilitychange', onHide)
@@ -156,6 +161,7 @@ export function Reader({ slug }: { slug: string }) {
       document.removeEventListener('visibilitychange', onHide)
       window.removeEventListener('pagehide', save)
       cancelAnimationFrame(raf)
+      clearTimeout(first)
       clearTimeout(saveT)
       clearTimeout(stopT)
       save()

@@ -16,7 +16,7 @@
 }
 .barTitle { font-family: var(--font-label); font-weight: 600; font-size: 15px; }
 
-.main { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+.main { max-width: 760px; margin: 0 auto; padding: 0 20px; }
 .head { padding: 30px 4px 18px; }
 .h1 { margin: 6px 0 18px; font-family: var(--font-body); font-weight: 700; font-size: clamp(26px, 7vw, 34px); letter-spacing: -0.01em; }
 

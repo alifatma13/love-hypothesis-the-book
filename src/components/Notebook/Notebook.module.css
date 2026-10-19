@@ -16,7 +16,7 @@
 .barTitle { font-family: var(--font-label); font-weight: 600; font-size: 15px; }
 .barLink { min-width: 44px; padding: 10px; text-align: center; font-family: var(--font-label); font-size: 14px; font-weight: 600; color: var(--teal); text-decoration: none; }
 
-.main { max-width: 720px; margin: 0 auto; padding: 0 16px; font-family: var(--font-label); }
+.main { max-width: 720px; margin: 0 auto; padding: 0 20px; font-family: var(--font-label); }
 .hero { display: grid; grid-template-columns: 1fr 120px; align-items: center; gap: 16px; padding: 28px 4px 22px; }
 .heroPhoto { padding: 6px 6px 0 !important; }
 .heroPhoto figcaption { font-size: 17px !important; padding: 7px 2px 9px !important; }
