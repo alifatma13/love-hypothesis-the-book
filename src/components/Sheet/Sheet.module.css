@@ -1,0 +1,55 @@
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(10, 24, 34, 0.38);
+  backdrop-filter: blur(2px);
+}
+.panel {
+  position: fixed;
+  z-index: 100;
+  background: var(--paper-2);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  outline: none;
+  box-shadow: 0 -12px 40px -12px rgba(0, 0, 0, 0.35);
+}
+.bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 88dvh;
+  border-radius: 22px 22px 0 0;
+  padding-bottom: var(--safe-bottom);
+}
+.side {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 92vw);
+  border-radius: 22px 0 0 22px;
+}
+.grip {
+  display: grid;
+  place-items: center;
+  height: 22px;
+  cursor: grab;
+  touch-action: none;
+}
+.grip span { width: 40px; height: 4px; border-radius: 4px; background: var(--line); background: color-mix(in oklab, var(--ink) 22%, transparent); }
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 6px 12px 6px 22px;
+  touch-action: none;
+}
+.side .head { padding-top: 22px; }
+.label { margin: 0 0 2px; color: var(--teal); font-size: 11px; }
+.title { margin: 0; font-family: var(--font-label); font-size: 19px; font-weight: 600; }
+.body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 22px 26px;
+}

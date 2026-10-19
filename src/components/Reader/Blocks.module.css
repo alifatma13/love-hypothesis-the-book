@@ -1,0 +1,208 @@
+/* ---------- Prose ---------- */
+.para { position: relative; }
+.prose {
+  margin: 0 0 0.95em;
+  font-family: var(--font-body);
+  font-size: var(--reader-size);
+  line-height: var(--reader-leading);
+  color: var(--ink);
+  word-break: keep-all;
+  line-break: strict;
+  text-wrap: pretty;
+  hanging-punctuation: first;
+}
+.ribbon {
+  position: absolute;
+  left: -26px;
+  top: 0.3em;
+  color: var(--rose);
+}
+@media (max-width: 700px) { .ribbon { left: -14px; width: 12px; } }
+
+/* Highlighter: slightly irregular edges, never a hard box. */
+.mark {
+  --hl: var(--hl-blush);
+  color: inherit;
+  background:
+    linear-gradient(104deg, transparent 0.3em, var(--hl) 0.45em, var(--hl) calc(100% - 0.4em), transparent calc(100% - 0.25em));
+  background-size: 100% 74%;
+  background-position: 0 70%;
+  background-repeat: no-repeat;
+  padding: 0 0.18em;
+  margin: 0 -0.18em;
+  border-radius: 0.35em 0.15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  cursor: pointer;
+  animation: swipe 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.mark[data-color="butter"] { --hl: var(--hl-butter); }
+.mark[data-color="sage"] { --hl: var(--hl-sage); }
+.mark[data-color="sky"] { --hl: var(--hl-sky); }
+@keyframes swipe { from { background-size: 0% 74%; } }
+
+.noteDot {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 4px;
+  vertical-align: 0.1em;
+  border-radius: 50%;
+  background: #fbe9a6;
+  color: #6b5320;
+}
+.marginNotes { display: none; }
+@media (min-width: 1180px) {
+  .noteDot { display: none; }
+  .marginNotes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: absolute;
+    top: 0;
+    left: calc(100% + 48px);
+    width: 190px;
+  }
+  .marginNote {
+    padding: 12px 14px 14px;
+    text-align: left;
+    background: #fbe9a6;
+    color: #3b2e22;
+    font-family: var(--font-hand);
+    font-size: 21px;
+    line-height: 1.15;
+    box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.4);
+    white-space: pre-wrap;
+  }
+}
+
+.en {
+  margin: -0.4em 0 1.2em;
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid color-mix(in oklab, var(--teal) 45%, transparent);
+  font-family: var(--font-en);
+  font-style: italic;
+  font-size: calc(var(--reader-size) * 0.84);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  overflow: hidden;
+}
+
+/* ---------- Email card ---------- */
+.email {
+  position: relative;
+  margin: 2em -4px 2.2em;
+  padding: 22px 20px 20px;
+  background: var(--paper-2);
+  border-radius: 4px;
+  box-shadow: var(--card-shadow);
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 32em;
+}
+/* Perforated top edge: holes punched in the page colour. */
+.email::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4px;
+  height: 9px;
+  background: radial-gradient(circle 4px at 8px 4px, var(--paper) 98%, transparent) 0 0 / 16px 9px repeat-x;
+}
+.clip { position: absolute; top: -4px; right: 18px; color: var(--ink-soft); rotate: 12deg; }
+.emailHead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.emailKicker { font-size: 10.5px; color: var(--teal); }
+.emailTime { font-size: 12.5px; color: var(--ink-soft); }
+.headers { margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+.headers div { display: grid; grid-template-columns: 74px 1fr; gap: 8px; }
+.headers dt { font-family: var(--font-caps); font-weight: 600; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); padding-top: 3px; }
+.headers dd { margin: 0; font-size: 13.5px; overflow-wrap: anywhere; }
+.emailBody p { margin: 0 0 0.75em; }
+.emailBody p:last-child { margin-bottom: 0; }
+
+/* ---------- Text messages (messenger style) ---------- */
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 1.4em -6px 1.6em;
+  padding: 14px 12px;
+  border-radius: 22px;
+  background: color-mix(in oklab, var(--teal) 9%, var(--paper));
+  font-family: var(--font-sans);
+}
+.msg { display: flex; align-items: flex-start; gap: 8px; }
+.msg[data-first="true"] { margin-top: 6px; }
+.msg[data-first="true"]:first-child { margin-top: 0; }
+.me { justify-content: flex-end; }
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 13px;
+  color: #fff;
+  font-family: var(--font-caps);
+  font-weight: 700;
+  font-size: 15px;
+  padding-top: 2px;
+}
+.msgCol { display: flex; flex-direction: column; max-width: min(78%, 22em); }
+.me .msgCol { align-items: flex-end; }
+.sender { font-size: 12.5px; color: var(--ink-soft); margin: 0 0 3px 2px; }
+.bubbleRow { display: flex; align-items: flex-end; gap: 5px; }
+.bubble {
+  margin: 0;
+  padding: 8px 13px;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.them .bubble { background: var(--them-bubble); color: var(--ink); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05); }
+.me .bubble { background: var(--me-bubble); color: var(--me-ink); }
+.them[data-first="true"] .bubble { border-top-left-radius: 4px; }
+.me[data-first="true"] .bubble { border-top-right-radius: 4px; }
+.unread { font-size: 11px; font-weight: 700; color: #e0a100; margin-bottom: 2px; }
+
+/* ---------- Inline images ---------- */
+.inlinePhoto { width: min(320px, 78%); margin: 2.4em auto 2.6em; }
+
+.cinema { margin: 2.6em calc(50% - 50vw) 2.4em; }
+.letterbox {
+  position: relative;
+  background: #000;
+  padding: clamp(14px, 3vw, 30px) 0;
+}
+.letterbox img {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  aspect-ratio: 2.39 / 1;
+  object-fit: cover;
+  filter: var(--image-filter);
+}
+.timecode {
+  position: absolute;
+  right: 14px;
+  bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.cinema figcaption {
+  text-align: center;
+  margin-top: 10px;
+  font-family: var(--font-hand);
+  font-size: 23px;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark { animation: none; }
+}

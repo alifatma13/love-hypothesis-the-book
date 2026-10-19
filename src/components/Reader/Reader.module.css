@@ -1,0 +1,151 @@
+.reader { position: relative; min-height: 100dvh; }
+
+/* 3px reading line, always visible. Teal, turning blush at the end. */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  pointer-events: none;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--accent));
+  transform-origin: 0 50%;
+  border-radius: 0 3px 3px 0;
+}
+.progress span[data-full="true"] { background: linear-gradient(90deg, var(--teal), var(--blush)); }
+
+/* Top bar: hides while reading down, returns on scroll up or a tap. */
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: calc(var(--bar-h) + var(--safe-top));
+  padding: var(--safe-top) 4px 0;
+  background: color-mix(in oklab, var(--paper) 88%, transparent);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  border-bottom: 1px solid var(--line);
+  transition: transform 0.32s var(--ease-out), opacity 0.32s;
+}
+.bar[data-hidden="true"] { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+.barTitle {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.barNum { font-family: var(--font-mono); font-weight: 500; font-size: 12.5px; color: var(--accent); margin-right: 8px; }
+.barRight { display: flex; }
+
+/* The reading column. */
+.article {
+  position: relative;
+  max-width: calc(var(--reader-measure) + 40px);
+  margin: 0 auto;
+  padding: 18px 20px calc(120px + var(--safe-bottom));
+}
+@media (max-width: 380px) { .article { padding-left: 16px; padding-right: 16px; } }
+
+.flash { animation: flash 1.8s ease-out; border-radius: 8px; }
+@keyframes flash {
+  0%, 30% { background: color-mix(in oklab, var(--blush) 35%, transparent); box-shadow: 0 0 0 8px color-mix(in oklab, var(--blush) 35%, transparent); }
+  100% { background: transparent; box-shadow: 0 0 0 8px transparent; }
+}
+
+/* Bottom dock: chapter arrows around the progress flask. */
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + var(--safe-bottom));
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--paper-2) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--line);
+  transition: transform 0.32s var(--ease-out), opacity 0.32s;
+}
+.dock[data-hidden="true"] { transform: translateY(calc(100% + 24px)); opacity: 0; pointer-events: none; }
+.dock :global(.icon-btn) { border-radius: 50%; }
+.dock :global(.icon-btn:disabled) { opacity: 0.25; cursor: default; }
+
+.flask {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 14px 0 10px;
+  border-radius: 999px;
+  color: var(--teal-deep);
+  font-family: var(--font-label);
+}
+:root[data-theme="night"] .flask { color: var(--teal); }
+.liquid { fill: color-mix(in oklab, var(--blush) 80%, var(--rose)); transition: fill 0.6s; }
+.flask[data-full="true"] .liquid { fill: var(--rose); }
+.bubble { fill: rgba(255, 255, 255, 0.85); animation: rise 0.9s ease-in infinite; }
+@keyframes rise {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-10px); opacity: 0; }
+}
+.flaskHeart { position: absolute; left: 17px; top: 4px; color: var(--rose); pointer-events: none; }
+.flaskText { display: flex; align-items: baseline; gap: 7px; white-space: nowrap; }
+.flaskText strong { font-family: var(--font-mono); font-weight: 500; font-size: 14px; color: var(--ink); }
+.flaskText span { font-size: 13px; color: var(--ink-soft); }
+
+/* Margin-note editor */
+.noteForm { display: flex; flex-direction: column; gap: 14px; }
+.noteQuote {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 4px solid var(--hl-butter);
+  background: var(--paper);
+  border-radius: 0 10px 10px 0;
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+.noteQuote[data-color="blush"] { border-color: var(--hl-blush); }
+.noteQuote[data-color="sage"] { border-color: var(--hl-sage); }
+.noteQuote[data-color="sky"] { border-color: var(--hl-sky); }
+.noteInput {
+  width: 100%;
+  resize: vertical;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: #fdf6d8;
+  color: #3b2e22;
+  font-family: var(--font-hand);
+  font-size: 24px;
+  line-height: 1.25;
+}
+.noteInput:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.noteActions { display: flex; justify-content: flex-end; gap: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar, .dock { transition: none; }
+  .bubble { animation: none; }
+}

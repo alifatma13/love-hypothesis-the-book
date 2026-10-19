@@ -1,0 +1,127 @@
+.page { min-height: 100dvh; padding-bottom: calc(40px + var(--safe-bottom)); }
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(var(--bar-h) + var(--safe-top));
+  padding: var(--safe-top) 6px 0;
+  background: color-mix(in oklab, var(--paper) 86%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.barTitle { font-family: var(--font-label); font-weight: 600; font-size: 15px; }
+
+.main { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+.head { padding: 30px 4px 18px; }
+.h1 { margin: 6px 0 18px; font-family: var(--font-body); font-weight: 700; font-size: clamp(26px, 7vw, 34px); letter-spacing: -0.01em; }
+
+.overall { display: flex; flex-direction: column; gap: 8px; }
+.track { display: grid; grid-template-columns: repeat(25, 1fr); gap: 3px; height: 26px; }
+.track > span {
+  position: relative;
+  border-radius: 3px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--c) 14%, var(--paper-2));
+  border: 1px solid color-mix(in oklab, var(--c) 30%, transparent);
+}
+.track > span > span {
+  position: absolute;
+  inset: 0;
+  background: var(--c);
+  transform-origin: bottom;
+  transition: transform 0.6s var(--ease-out);
+}
+.overallText { margin: 0; font-family: var(--font-label); font-size: 13.5px; color: var(--ink-soft); }
+.overallText strong { color: var(--ink); }
+
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.row {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 4px 12px;
+  align-items: start;
+  padding: 16px 16px 14px 10px;
+  text-align: left;
+  border-radius: 16px;
+  background: var(--paper-2);
+  box-shadow: var(--card-shadow);
+  border: 1.5px solid transparent;
+  transition: transform 0.25s var(--ease-out), border-color 0.2s;
+}
+.row:hover { transform: translateY(-2px) rotate(-0.25deg); }
+.row:active { transform: scale(0.985); }
+.row[data-current="true"] { border-color: color-mix(in oklab, var(--accent) 55%, transparent); }
+
+.num {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 1;
+  text-align: center;
+  color: var(--accent);
+  padding-top: 2px;
+}
+.row[data-done="true"] .num { -webkit-text-stroke: 1.5px var(--accent); color: transparent; }
+
+.body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.kicker { font-size: 10.5px; color: var(--ink-soft); letter-spacing: 0.16em; }
+.title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-family: var(--font-body); font-weight: 700; font-size: 19px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px 2px 7px;
+  border-radius: 99px;
+  font-family: var(--font-label);
+  font-size: 11.5px;
+  font-weight: 600;
+  background: color-mix(in oklab, var(--accent) 16%, transparent);
+  color: var(--accent);
+}
+.hyp {
+  font-family: var(--font-label);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-family: var(--font-label);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+.meta > span:first-child { display: inline-flex; align-items: center; gap: 4px; }
+.ticks { display: inline-flex; gap: 4px; }
+.ticks span {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent);
+}
+.ticks span[data-on="true"] { background: var(--accent); border-color: var(--accent); }
+
+.miniStamp {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 13px;
+  padding: 2px 8px;
+  border-width: 2px;
+  rotate: -9deg;
+}
+.miniStamp[data-v="rejected"] { color: var(--teal); }

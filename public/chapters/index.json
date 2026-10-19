@@ -1,0 +1,509 @@
+{
+ "title": "러브 하이포시스",
+ "titleEn": "The Love Hypothesis",
+ "author": "Ali Hazelwood",
+ "authorKo": "알리 헤이즐우드",
+ "covers": {
+  "cover-hero": {
+   "src": "img/cover-hero.webp",
+   "w": 736,
+   "h": 729,
+   "credit": "Juliana Arte"
+  },
+  "cover-kiss": {
+   "src": "img/cover-kiss.webp",
+   "w": 900,
+   "h": 600,
+   "credit": "Prime Video"
+  },
+  "cover-coffee": {
+   "src": "img/cover-coffee.webp",
+   "w": 736,
+   "h": 736,
+   "credit": "Pinterest"
+  },
+  "cover-cheek": {
+   "src": "img/cover-cheek.webp",
+   "w": 736,
+   "h": 981,
+   "credit": "AndreaVFloresD"
+  },
+  "report": {
+   "src": "img/report.webp",
+   "w": 735,
+   "h": 896,
+   "credit": "Pinterest"
+  }
+ },
+ "sections": [
+  {
+   "slug": "00",
+   "order": 0,
+   "kind": "prologue",
+   "title": "프롤로그",
+   "titleEn": "Prologue",
+   "hypothesis": null,
+   "hypothesisEn": null,
+   "paragraphs": 115,
+   "chars": 6939,
+   "minutes": 10,
+   "image": {
+    "src": "img/00.webp",
+    "w": 720,
+    "h": 900,
+    "credit": "Pinterest",
+    "caption": "면접 날의 복도."
+   }
+  },
+  {
+   "slug": "01",
+   "order": 1,
+   "kind": "chapter",
+   "title": "1장",
+   "titleEn": "Chapter 1",
+   "hypothesis": "A(약간 불편한 상황)와 B(파멸적인 결과를 초래하는 엄청난 난장판) 중 하나를 선택해야 한다면, 나는 어김없이 B를 선택하게 될 것이다.",
+   "hypothesisEn": "When given a choice between A (a slightly inconveniencing situation) and B (a colossal shitshow with devastating consequences), I will inevitably end up selecting B.",
+   "paragraphs": 93,
+   "chars": 8298,
+   "minutes": 12,
+   "image": {
+    "src": "img/01.webp",
+    "w": 900,
+    "h": 600,
+    "credit": "Prime Video",
+    "caption": "그 키스."
+   }
+  },
+  {
+   "slug": "02",
+   "order": 2,
+   "kind": "chapter",
+   "title": "2장",
+   "titleEn": "Chapter 2",
+   "hypothesis": "내 연애 생활에 관한 어떤 소문이라도, 그 소문을 비밀로 지키고 싶은 내 욕구와 정비례하는 속도로 퍼져 나갈 것이다.",
+   "hypothesisEn": "Any rumor regarding my love life will spread with a speed that is directly proportional to my desire to keep said rumor a secret.",
+   "paragraphs": 323,
+   "chars": 30973,
+   "minutes": 44,
+   "image": {
+    "src": "img/02.webp",
+    "w": 900,
+    "h": 600,
+    "credit": "Prime Video",
+    "caption": "오늘의 실험 파트너."
+   }
+  },
+  {
+   "slug": "03",
+   "order": 3,
+   "kind": "chapter",
+   "title": "3장",
+   "titleEn": "Chapter 3",
+   "hypothesis": "Adam Carlsen과의 사적인 대화는 “섹스”라는 단어가 언급되는 순간 150퍼센트 더 어색해질 것이다. 내가 그 단어를 꺼낸 것이다.",
+   "hypothesisEn": "A private conversation with Adam Carlsen will become 150 percent more awkward after the word “sex” is uttered. By me.",
+   "paragraphs": 187,
+   "chars": 14951,
+   "minutes": 21,
+   "image": {
+    "src": "img/03.webp",
+    "w": 736,
+    "h": 736,
+    "credit": "Pinterest",
+    "caption": "가짜 연애, 계약 성립."
+   }
+  },
+  {
+   "slug": "04",
+   "order": 4,
+   "kind": "chapter",
+   "title": "4장",
+   "titleEn": "Chapter 4",
+   "hypothesis": "Adam Carlsen과 나는 공통점이 전혀 없으며, 그와 커피를 마시는 건 마취 없이 치근관 치료를 받는 것보다 두 배는 더 고통스러울 것이다.",
+   "hypothesisEn": "Adam Carlsen and I have absolutely nothing in common, and having coffee with him will be twice as painful as a root canal. Without anesthesia.",
+   "paragraphs": 205,
+   "chars": 13460,
+   "minutes": 19,
+   "image": {
+    "src": "img/04.webp",
+    "w": 900,
+    "h": 600,
+    "credit": "Prime Video",
+    "caption": "공통점 0%… 아마도."
+   }
+  },
+  {
+   "slug": "05",
+   "order": 5,
+   "kind": "chapter",
+   "title": "5장",
+   "titleEn": "Chapter 5",
+   "hypothesis": "머리가 최상의 상태를 유지해야 할 때일수록, 머리가 뻑 막힐 확률이 높아진다.",
+   "hypothesisEn": "The more I need my brain to be on top of its game, the higher the probability that it will freeze on me.",
+   "paragraphs": 113,
+   "chars": 9920,
+   "minutes": 14,
+   "image": {
+    "src": "img/05.webp",
+    "w": 675,
+    "h": 675,
+    "credit": "Pinterest",
+    "caption": "머리가 하얘지는 중."
+   }
+  },
+  {
+   "slug": "06",
+   "order": 6,
+   "kind": "chapter",
+   "title": "6장",
+   "titleEn": "Chapter 6",
+   "hypothesis": "다양한 종류와 모델의 가구와 비교해 볼 때, Adam Carlsen의 무릎은 편안함, 아늑함, 즐거움 측면에서 상위 5%에 속할 것이다.",
+   "hypothesisEn": "When compared with multiple types and models of furniture, Adam Carlsen’s lap will be rated in the top fifth percentile for comfort, coziness, and enjoyment.",
+   "paragraphs": 182,
+   "chars": 15274,
+   "minutes": 22,
+   "image": {
+    "src": "img/06.webp",
+    "w": 560,
+    "h": 789,
+    "credit": "Pinterest",
+    "caption": "의자보다 편안함 (검증 중)"
+   }
+  },
+  {
+   "slug": "07",
+   "order": 7,
+   "kind": "chapter",
+   "title": "7장",
+   "titleEn": "Chapter 7",
+   "hypothesis": "내 손에 붓는 선크림의 양과 Anh을 죽이고 싶은 욕구의 강도 사이에는 상당한 양의 상관관계가 있을 것이다.",
+   "hypothesisEn": "There will be a significant positive correlation between the amount of sunscreen poured in my hands and the intensity of my desire to murder Anh.",
+   "paragraphs": 268,
+   "chars": 24809,
+   "minutes": 35,
+   "image": {
+    "src": "img/07.webp",
+    "w": 736,
+    "h": 720,
+    "credit": "Pinterest",
+    "caption": "문자 전쟁 개시."
+   }
+  },
+  {
+   "slug": "08",
+   "order": 8,
+   "kind": "chapter",
+   "title": "8장",
+   "titleEn": "Chapter 8",
+   "hypothesis": "1부터 10까지의 리커트 척도에서, Jeremy의 타이밍은 -50이 될 것이며, 평균의 표준 오차는 0.2일 것이다.",
+   "hypothesisEn": "On a Likert scale ranging from one to ten, Jeremy’s timing will be negative fifty, with a standard error of the mean of zero point two.",
+   "paragraphs": 179,
+   "chars": 13238,
+   "minutes": 19,
+   "image": {
+    "src": "img/08.webp",
+    "w": 736,
+    "h": 719,
+    "credit": "Pinterest",
+    "caption": "타이밍, 최악."
+   }
+  },
+  {
+   "slug": "09",
+   "order": 9,
+   "kind": "chapter",
+   "title": "9장",
+   "titleEn": "Chapter 9",
+   "hypothesis": "이메일에서 첨부 파일을 언급할수록, 실제로 그 첨부 파일을 첨부할 가능성은 점점 줄어든다.",
+   "hypothesisEn": "The more I mention an attachment in an email, the less likely I will be to actually include said attachment.",
+   "paragraphs": 188,
+   "chars": 12082,
+   "minutes": 17,
+   "image": {
+    "src": "img/09.webp",
+    "w": 736,
+    "h": 919,
+    "credit": "Pinterest",
+    "caption": "자전거 도로 없음."
+   }
+  },
+  {
+   "slug": "10",
+   "order": 10,
+   "kind": "chapter",
+   "title": "10장",
+   "titleEn": "Chapter 10",
+   "hypothesis": "내가 사랑에 빠지면, 일은 어김없이 비참하게 끝날 것이다.",
+   "hypothesisEn": "If I fall in love, things will invariably end poorly.",
+   "paragraphs": 130,
+   "chars": 10356,
+   "minutes": 15,
+   "image": {
+    "src": "img/10.webp",
+    "w": 736,
+    "h": 736,
+    "credit": "Pinterest",
+    "caption": "독감 주사 맞은 날."
+   }
+  },
+  {
+   "slug": "11",
+   "order": 11,
+   "kind": "chapter",
+   "title": "11장",
+   "titleEn": "Chapter 11",
+   "hypothesis": "내가 거짓말을 할 때마다 상황은 743배 더 나빠진다.",
+   "hypothesisEn": "Whenever I lie, things will get worse by a factor of 743.",
+   "paragraphs": 102,
+   "chars": 9023,
+   "minutes": 13,
+   "image": {
+    "src": "img/11.webp",
+    "w": 600,
+    "h": 600,
+    "credit": "Pinterest",
+    "caption": "거짓말 × 743."
+   }
+  },
+  {
+   "slug": "12",
+   "order": 12,
+   "kind": "chapter",
+   "title": "12장",
+   "titleEn": "Chapter 12",
+   "hypothesis": "만약 내가 활동 A를 잘하지 못한다면, 활동 A에 참여하라는 요청을 받을 확률은 기하급수적으로 높아질 것이다.",
+   "hypothesisEn": "If I am bad at doing activity A, my chances of being asked to engage in activity A will rise exponentially.",
+   "paragraphs": 149,
+   "chars": 13935,
+   "minutes": 20,
+   "image": {
+    "src": "img/12.webp",
+    "w": 736,
+    "h": 725,
+    "credit": "Pinterest",
+    "caption": "펌킨 스파이스의 계절."
+   }
+  },
+  {
+   "slug": "13",
+   "order": 13,
+   "kind": "chapter",
+   "title": "13장",
+   "titleEn": "Chapter 13",
+   "hypothesis": "가짜 연애 상황의 약 3분의 2는 결국 방을 함께 쓰게 되며, 방을 함께 쓰는 상황의 50%는 침대가 하나뿐이라는 사실로 인해 상황이 더욱 복잡해질 것이다.",
+   "hypothesisEn": "Approximately two out of three fake-dating situations will eventually involve room-sharing; 50 percent of room-sharing situations will be further complicated by the presence of only one bed.",
+   "paragraphs": 163,
+   "chars": 12234,
+   "minutes": 17,
+   "image": {
+    "src": "img/13.webp",
+    "w": 736,
+    "h": 895,
+    "credit": "Pinterest",
+    "caption": "침대는 하나뿐."
+   }
+  },
+  {
+   "slug": "14",
+   "order": 14,
+   "kind": "chapter",
+   "title": "14장",
+   "titleEn": "Chapter 14",
+   "hypothesis": "이번 컨퍼런스는 내 직업 생활과 전반적인 웰빙, 그리고 정신 건강에 있어 역대 최악의 사건이 될 것이다.",
+   "hypothesisEn": "This conference will be the worst thing to ever happen to my professional career, general well-being, and sense of sanity.",
+   "paragraphs": 213,
+   "chars": 17573,
+   "minutes": 25,
+   "image": {
+    "src": "img/14.webp",
+    "w": 736,
+    "h": 736,
+    "credit": "Pinterest",
+    "caption": "학회 첫날 밤."
+   }
+  },
+  {
+   "slug": "15",
+   "order": 15,
+   "kind": "chapter",
+   "title": "15장",
+   "titleEn": "Chapter 15",
+   "hypothesis": "컨베이어 벨트로 배달되는 음식 덕분에 더 좋아지지 않을 순간이란 인생에 없다.",
+   "hypothesisEn": "There is no moment in life that cannot be improved by food delivered by conveyor belt.",
+   "paragraphs": 235,
+   "chars": 21170,
+   "minutes": 30,
+   "image": {
+    "src": "img/15.webp",
+    "w": 900,
+    "h": 600,
+    "credit": "Prime Video",
+    "caption": "그 특유의 미소."
+   }
+  },
+  {
+   "slug": "16",
+   "order": 16,
+   "kind": "chapter",
+   "title": "16장",
+   "titleEn": "Chapter 16",
+   "hypothesis": "사람들이 뭐라고 하든, 섹스는 그저 약간 즐거운 활동에 불과할 뿐—오. 오.",
+   "hypothesisEn": "Despite what everyone says, sex is never going to be anything more than a mildly enjoyable activi—Oh. Oh.",
+   "paragraphs": 150,
+   "chars": 14699,
+   "minutes": 21,
+   "image": {
+    "src": "img/16.webp",
+    "w": 736,
+    "h": 921,
+    "credit": "Pinterest",
+    "caption": "오. 오."
+   }
+  },
+  {
+   "slug": "17",
+   "order": 17,
+   "kind": "chapter",
+   "title": "17장",
+   "titleEn": "Chapter 17",
+   "hypothesis": "내가 바닥을 쳤다고 생각할 때면, 누군가가 나에게 삽을 건네준다. 그 누군가는 아마도 Tom Benton일 것이다.",
+   "hypothesisEn": "When I think I’ve hit rock bottom, someone will hand me a shovel. That someone is probably Tom Benton.",
+   "paragraphs": 154,
+   "chars": 13927,
+   "minutes": 20,
+   "image": {
+    "src": "img/17.webp",
+    "w": 735,
+    "h": 736,
+    "credit": "Pinterest",
+    "caption": "다시, 실험실."
+   }
+  },
+  {
+   "slug": "18",
+   "order": 18,
+   "kind": "chapter",
+   "title": "18장",
+   "titleEn": "Chapter 18",
+   "hypothesis": "마음은 가장 약한 수소 결합보다도 더 쉽게 부서진다.",
+   "hypothesisEn": "A heart will break even more easily than the weakest of hydrogen bonds.",
+   "paragraphs": 171,
+   "chars": 13817,
+   "minutes": 20,
+   "image": {
+    "src": "img/18.webp",
+    "w": 500,
+    "h": 708,
+    "credit": "Pinterest",
+    "caption": "수소 결합보다 약한 것."
+   }
+  },
+  {
+   "slug": "19",
+   "order": 19,
+   "kind": "chapter",
+   "title": "19장",
+   "titleEn": "Chapter 19",
+   "hypothesis": "의심스러울 땐 친구에게 물어보는 게 가장 확실한 해결책이다.",
+   "hypothesisEn": "When in doubt, asking a friend will save my ass.",
+   "paragraphs": 146,
+   "chars": 14591,
+   "minutes": 21,
+   "image": {
+    "src": "img/19.webp",
+    "w": 900,
+    "h": 600,
+    "credit": "Prime Video",
+    "caption": "친구들의 반응."
+   }
+  },
+  {
+   "slug": "20",
+   "order": 20,
+   "kind": "chapter",
+   "title": "20장",
+   "titleEn": "Chapter 20",
+   "hypothesis": "나를 건드리는 사람은 후회하게 될 것이다.",
+   "hypothesisEn": "People who cross me will come to regret it.",
+   "paragraphs": 74,
+   "chars": 6487,
+   "minutes": 9,
+   "image": {
+    "src": "img/20.webp",
+    "w": 681,
+    "h": 681,
+    "credit": "Pinterest",
+    "caption": "Women in STEM."
+   }
+  },
+  {
+   "slug": "21",
+   "order": 21,
+   "kind": "chapter",
+   "title": "21장",
+   "titleEn": "Chapter 21",
+   "hypothesis": "유통기한이 지난 콘택트렌즈를 착용하면 세균 및/또는 곰팡이 감염을 일으키며, 이는 앞으로 수년 동안 후유증을 남길 것이다.",
+   "hypothesisEn": "Wearing expired contact lenses will cause bacterial and/or fungal infections that will have repercussions for years to come.",
+   "paragraphs": 133,
+   "chars": 9641,
+   "minutes": 14,
+   "image": {
+    "src": "img/21.webp",
+    "w": 736,
+    "h": 830,
+    "credit": "Pinterest",
+    "caption": "렌즈는 소중하니까."
+   }
+  },
+  {
+   "slug": "22",
+   "order": 22,
+   "kind": "chapter",
+   "title": "22장",
+   "titleEn": "Chapter 22",
+   "hypothesis": "A(거짓말하기)와 B(진실 말하기) 중 하나를 선택해야 한다면, 나는 어김없이…… 아니, 이번에는 아니다.",
+   "hypothesisEn": "When given a choice between A (telling a lie) and B (telling the truth), I will inevitably end up selecting . . . No. Not this time.",
+   "paragraphs": 129,
+   "chars": 9392,
+   "minutes": 13,
+   "image": {
+    "src": "img/22.webp",
+    "w": 736,
+    "h": 919,
+    "credit": "Pinterest",
+    "caption": "이번에는, 진실."
+   }
+  },
+  {
+   "slug": "23",
+   "order": 23,
+   "kind": "epilogue",
+   "title": "에필로그",
+   "titleEn": "Epilogue",
+   "hypothesis": null,
+   "hypothesisEn": null,
+   "paragraphs": 27,
+   "chars": 2125,
+   "minutes": 3,
+   "image": {
+    "src": "img/23.webp",
+    "w": 735,
+    "h": 498,
+    "credit": "Pinterest",
+    "caption": "결론."
+   }
+  },
+  {
+   "slug": "24",
+   "order": 24,
+   "kind": "note",
+   "title": "작가의 말",
+   "titleEn": "Author's Note",
+   "hypothesis": null,
+   "hypothesisEn": null,
+   "paragraphs": 5,
+   "chars": 1514,
+   "minutes": 2,
+   "image": null
+  }
+ ]
+}
