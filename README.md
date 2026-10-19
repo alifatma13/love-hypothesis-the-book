@@ -1,32 +1,32 @@
-# React + TypeScript + Vite
+# 러브 하이포시스 · reader
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A private Korean reading app for *The Love Hypothesis*, presented as Olive's lab notebook.
+Built to `reader_design_plan.md` and `tech_stack_plan.md` in the OneDrive project folder.
 
-Currently, two official plugins are available:
+## Run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run dev          # http://localhost:5173
+npm run build        # static site in dist/ (works offline as a PWA)
+npm test             # validates all 25 chapter files
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Content
+
+`npm run data` rebuilds `public/chapters/*.json` and `public/img/*.webp` from
+`~/OneDrive/Desktop/LoveHypothesis` (`korean_book/`, `english book/`, `reader_data/message_tags.json`).
+Pass a different folder as an argument if it moves. Opener images and captions are chosen in
+`scripts/build_chapters.py` (`IMAGES`, `CAPTIONS`, `INLINE`).
+
+## Screens
+
+`#/` cover · `#/toc` 실험 목록 · `#/ch/NN` chapter (`?p=p042` jumps to a paragraph) · `#/notes` 실험 노트
+
+## Keys
+
+`←` `→` previous/next chapter · `T` contents · `B` bookmark · `Esc` close
+
+## Privacy
+
+Contains the full book text. Run locally or host behind a login (e.g. Cloudflare Access); never on a public URL.
