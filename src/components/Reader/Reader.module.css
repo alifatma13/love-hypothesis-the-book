@@ -71,20 +71,24 @@
   margin: 0 auto;
   padding: 18px 20px calc(120px + var(--safe-bottom));
 }
-/* Wide screens: larger type, and the chapter sits on a sheet of paper so the sides read as a frame. */
+/* Wide screens: larger type written straight onto the background. A feathered pool of light
+   (no edges, no card) sits behind the column so long reading stays easy on the eyes. */
 @media (min-width: 1024px) {
   .article {
     font-size: calc(var(--reader-size) + 2px);
-    max-width: calc(var(--reader-measure) + 152px);
-    margin: -36px auto 120px;
-    padding: 64px 76px 72px;
-    border-radius: 28px;
-    background: color-mix(in oklab, var(--paper-2) 86%, transparent);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 30px 80px -30px rgba(0, 90, 120, 0.28), 0 0 0 1px var(--line);
+    max-width: calc(var(--reader-measure) + 80px);
+    padding: 24px 40px calc(140px + var(--safe-bottom));
+  }
+  .article::before {
+    content: "";
+    position: absolute;
+    inset: 0 -12% 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--paper-2) 55%, transparent) 22%, color-mix(in oklab, var(--paper-2) 55%, transparent) 78%, transparent);
   }
 }
+
 @media (max-width: 380px) { .article { padding-left: 16px; padding-right: 16px; } }
 
 .flash { animation: flash 1.8s ease-out; border-radius: 8px; }

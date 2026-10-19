@@ -10,6 +10,8 @@
   line-break: strict;
   text-wrap: pretty;
   hanging-punctuation: first;
+  /* Gowun Batang 400 renders thin on screens; a hairline stroke gives it a printed-ink weight. */
+  -webkit-text-stroke: 0.25px currentColor;
 }
 .ribbon {
   position: absolute;
@@ -92,7 +94,7 @@
 /* ---------- Email card ---------- */
 .email {
   position: relative;
-  margin: 2em -4px 2.2em;
+  margin: 2em auto 2.2em;
   padding: 22px 20px 20px;
   background: var(--paper-2);
   border-radius: 4px;
@@ -129,7 +131,8 @@
   display: flex;
   flex-direction: column;
   gap: 3px;
-  margin: 1.4em -6px 1.6em;
+  max-width: 560px;
+  margin: 1.4em auto 1.6em;
   padding: 14px 12px;
   border-radius: 22px;
   background: var(--chat-bg);
