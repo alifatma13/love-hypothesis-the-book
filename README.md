@@ -1,6 +1,6 @@
 # 러브 하이포시스 · reader
 
-A private Korean reading app for *The Love Hypothesis*, presented as Olive's lab notebook.
+A private Korean reading app for _The Love Hypothesis_, presented as Olive's lab notebook.
 Built to `reader_design_plan.md` and `tech_stack_plan.md` in the OneDrive project folder.
 
 ## Run
@@ -30,3 +30,5 @@ Pass a different folder as an argument if it moves. Opener images and captions a
 ## Privacy
 
 Contains the full book text. Run locally or host behind a login (e.g. Cloudflare Access); never on a public URL.
+
+URL: https://love-hypothesis.netlify.app/
