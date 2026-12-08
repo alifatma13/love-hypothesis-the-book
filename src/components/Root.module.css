@@ -1,0 +1,16 @@
+.frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.page { flex: 1 0 auto; }
+.page > :first-child { min-height: 100dvh; }
+
+.frame[data-last-chapter="true"] {
+  --footer-space: calc(44px + var(--safe-bottom));
+}
+
+.frame[data-last-chapter="true"] .page > :first-child {
+  min-height: calc(100dvh - var(--footer-space));
+}

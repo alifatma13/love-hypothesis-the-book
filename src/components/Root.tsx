@@ -8,6 +8,8 @@ import { SettingsSheet } from './Settings/SettingsSheet'
 import { Loading } from './Loading'
 import { ChapterMenu } from './ChapterMenu/ChapterMenu'
 import { Ambient } from './Ambient/Ambient'
+import { Footer } from './Footer/Footer'
+import s from './Root.module.css'
 
 const SIZES = [16, 17.5, 18.5, 20, 22]
 const LEADING = [1.7, 1.85, 2]
@@ -41,10 +43,12 @@ function InkFilter() {
   )
 }
 
+const LAST_CHAPTER_PATH = '/ch/22'
 const routeKey = (path: string) => (path.startsWith('/ch/') ? path : path.split('/')[1] || 'cover')
 
 export function Root() {
   const location = useLocation()
+  const isLastChapter = location.pathname === LAST_CHAPTER_PATH
   const outlet = useOutlet()
   const reduced = useReducedMotion()
   useApplySettings()
@@ -56,6 +60,8 @@ export function Root() {
       <AnimatePresence mode="wait" initial={false} onExitComplete={() => window.scrollTo(0, 0)}>
         <motion.div
           key={routeKey(location.pathname)}
+          className={s.frame}
+          data-last-chapter={isLastChapter ? 'true' : undefined}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, transition: { duration: 0.25 } }}
           exit={{ opacity: 0, y: -18, transition: { duration: 0.24, ease: [0.4, 0, 1, 1] } }}
@@ -70,7 +76,10 @@ export function Root() {
               transition={{ duration: 0.45, ease: [0.65, 0, 0.35, 1] }}
             />
           )}
-          <Suspense fallback={<Loading />}>{outlet}</Suspense>
+          <div className={s.page}>
+            <Suspense fallback={<Loading />}>{outlet}</Suspense>
+          </div>
+          {isLastChapter && <Footer />}
         </motion.div>
       </AnimatePresence>
       <Suspense fallback={null}><ChapterMenu /></Suspense>
